@@ -1,0 +1,762 @@
+/* Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #ffffff;
+  color: #333;
+}
+
+[data-bs-theme="dark"] body {
+  background-color: #ffffff;
+  color: #333;
+}
+
+.App {
+  min-height: 100vh;
+  background-color: #ffffff;
+}
+
+/* Brand Logo */
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Search Container */
+.search-container {
+  width: 300px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  z-index: 10;
+}
+
+[data-bs-theme="dark"] .search-icon {
+  color: #6c757d;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  font-size: 1.2rem;
+}
+
+/* User Avatar */
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+}
+
+/* Sidebar */
+.sidebar {
+  overflow-y: auto;
+  background-color: #ffffff;
+}
+
+.compose-btn {
+  padding: 10px 15px;
+  font-weight: 500;
+}
+
+.nav-link {
+  padding: 10px 15px;
+  border-radius: 0 20px 20px 0;
+  margin-bottom: 5px;
+  color: #495057;
+  font-weight: 500;
+}
+
+.nav-link:hover:not(.active) {
+  background-color: #f8f9fa;
+}
+
+.nav-link.active {
+  background-color: #e3f2fd;
+  color: #1976d2 !important;
+  font-weight: 600;
+}
+
+/* Category Colors */
+.category-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.category-color.work {
+  background-color: #4285f4;
+}
+
+.category-color.personal {
+  background-color: #34a853;
+}
+
+.category-color.social {
+  background-color: #ea4335;
+}
+
+.category-color.promotions {
+  background-color: #fbbc05;
+}
+
+/* Email Dashboard */
+.email-dashboard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+}
+
+.dashboard-title {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.email-count {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+/* Dashboard Controls */
+.dashboard-controls {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  gap: 15px;
+  background-color: #ffffff;
+}
+
+/* Email List */
+.email-list-container {
+  flex-grow: 1;
+  overflow-y: auto;
+  background-color: #ffffff;
+}
+
+.email-list {
+  border: none;
+}
+
+.email-item {
+  padding: 10px 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.email-item:hover {
+  background-color: #f5f5f5;
+}
+
+.email-item.unread {
+  background-color: #e9ecef;
+  font-weight: bold;
+}
+
+.sender-name {
+  font-weight: normal;
+}
+
+.email-item.unread .sender-name {
+  font-weight: bold;
+}
+
+.email-item-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sender-name {
+  font-weight: 600;
+  color: #212529;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-date {
+  color: #6c757d;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.email-subject {
+  font-weight: 500;
+  color: #212529;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-preview {
+  color: #6c757d;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-category-badge {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.email-category-badge.work {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.email-category-badge.personal {
+  background-color: #e8f5e9;
+  color: #388e3c;
+}
+
+.email-category-badge.social {
+  background-color: #ffebee;
+  color: #d32f2f;
+}
+
+.email-category-badge.promotions {
+  background-color: #fff8e1;
+  color: #f57f17;
+}
+
+/* Email Detail */
+.email-detail {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+.detail-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  padding: 8px 15px;
+}
+
+.email-detail-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Email Header Detail */
+.email-header-detail {
+  padding: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #ffffff;
+}
+
+.email-subject-detail {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 15px;
+  color: #212529;
+}
+
+.sender-info-detail {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.sender-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #e3f2fd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #1976d2;
+  margin-right: 15px;
+}
+
+.sender-details {
+  flex: 1;
+}
+
+.sender-name-detail {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #212529;
+}
+
+.sender-email-detail {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.email-date-detail {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.email-category-detail {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Email Body Detail */
+.email-body-detail {
+  padding: 20px;
+  flex-grow: 1;
+  overflow-y: auto;
+  background-color: #ffffff;
+}
+
+.email-content-detail {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: 'Courier New', Courier, monospace;
+  line-height: 1.5;
+}
+
+.email-content-detail p {
+  margin-bottom: 1rem;
+}
+
+/* Action Items */
+.action-items-card {
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background-color: #ffffff;
+}
+
+.card-header {
+  font-weight: 600;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #ffffff;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e9ecef;
+  background-color: #ffffff;
+}
+
+.action-item:last-child {
+  border-bottom: none;
+}
+
+.action-checkbox {
+  margin-right: 15px;
+}
+
+.action-description {
+  flex: 1;
+  font-size: 0.95rem;
+}
+
+.action-due-date {
+  font-size: 0.85rem;
+  color: #6c757d;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.action-item.completed .action-description {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+/* New badge styles for action items */
+.action-from, .confirmation-needed {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+}
+
+/* Action item buttons */
+.action-item .btn-outline-danger {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+.action-item .btn-outline-success, 
+.action-item .btn-outline-primary {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* Draft Reply */
+.draft-reply-card {
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background-color: #ffffff;
+}
+
+.draft-header {
+  cursor: pointer;
+  background-color: #ffffff;
+}
+
+.draft-content {
+  border-top: 1px solid #e0e0e0;
+  background-color: #ffffff;
+}
+
+.draft-subject-detail {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #212529;
+}
+
+.draft-body-detail {
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 15px;
+  min-height: 100px;
+  color: #212529;
+}
+
+.draft-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Chat Interface */
+.chat-interface-card {
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  background-color: #ffffff;
+}
+
+.chat-messages-container {
+  height: 300px;
+  overflow-y: auto;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.chat-message {
+  max-width: 80%;
+  padding: 10px 15px;
+  border-radius: 18px;
+  margin-bottom: 15px;
+}
+
+.chat-message.user {
+  background-color: #1976d2;
+  color: white;
+  margin-left: auto;
+}
+
+.chat-message.assistant {
+  background-color: #e9ecef;
+  color: #212529;
+  margin-right: auto;
+}
+
+.message-content {
+  font-size: 0.95rem;
+}
+
+.message-time {
+  font-size: 0.75rem;
+  text-align: right;
+  margin-top: 5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.chat-message.assistant .message-time {
+  color: #6c757d;
+}
+
+.chat-input-container {
+  display: flex;
+  gap: 10px;
+}
+
+/* Loading States */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  background-color: #ffffff;
+}
+
+.spinner {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* No Emails */
+.no-emails-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #6c757d;
+  background-color: #ffffff;
+}
+
+.no-emails-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+/* Gmail-like compose window */
+.compose-header {
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.compose-body {
+  background-color: #ffffff;
+}
+
+/* Gmail-like email item styling */
+.email-item {
+  padding: 10px 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.email-item:hover {
+  background-color: #f5f5f5;
+}
+
+.email-item.unread {
+  background-color: #e9ecef;
+  font-weight: bold;
+}
+
+.sender-name {
+  font-weight: normal;
+}
+
+.email-item.unread .sender-name {
+  font-weight: bold;
+}
+
+/* Gmail-like category tabs */
+.category-tabs .btn {
+  color: #6c757d;
+  border: none;
+}
+
+.category-tabs .btn.active {
+  color: #212529;
+  border-bottom: 3px solid #1976d2;
+}
+
+/* Gmail-like search bar */
+.search-container .form-control {
+  border-radius: 8px;
+  background-color: #f5f5f5;
+  border: 1px solid #e0e0e0;
+}
+
+.search-container .form-control:focus {
+  background-color: #ffffff;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 0.2rem rgba(25, 118, 210, 0.25);
+}
+
+/* Gmail-like bulk actions */
+.bulk-actions .btn {
+  border: 1px solid #e0e0e0;
+  color: #6c757d;
+}
+
+.bulk-actions .btn:hover {
+  background-color: #f5f5f5;
+}
+
+/* Gmail-like pagination */
+.pagination .page-link {
+  color: #6c757d;
+  border: 1px solid #e0e0e0;
+}
+
+.pagination .page-link:hover {
+  background-color: #f5f5f5;
+}
+
+.pagination .active .page-link {
+  background-color: #1976d2;
+  border-color: #1976d2;
+}
+
+/* Draft reply body formatting preservation */
+.draft-reply-card textarea {
+  font-family: 'Courier New', Courier, monospace;
+  white-space: pre-wrap;
+}
+
+/* Email thread styling - row by row display */
+.email-thread {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+}
+
+.email-message {
+  padding: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.email-message:last-child {
+  border-bottom: none;
+}
+
+.email-message-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.email-message-sender {
+  font-weight: bold;
+  color: #212529;
+}
+
+.email-message-timestamp {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.email-message-subject {
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #212529;
+}
+
+.email-message-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+.email-message-body p {
+  margin-bottom: 1rem;
+}
+
+.draft-reply-in-thread {
+  background-color: #f8f9fa;
+  border-left: 3px solid #1976d2;
+}
+
+.draft-reply-in-thread .email-message-sender {
+  color: #1976d2;
+}
+
+/* Show the draft reply composer when editing a draft */
+.draft-reply-card {
+  display: block;
+  margin-top: 20px;
+}
+
+.draft-reply-in-thread + .draft-reply-card {
+  display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .search-container {
+    width: 150px;
+  }
+  
+  .sidebar {
+    width: 70px !important;
+  }
+  
+  .sidebar .nav-link span:not(.badge) {
+    display: none;
+  }
+  
+  .sidebar .nav-link i {
+    margin-right: 0;
+  }
+  
+  .sidebar .compose-btn span {
+    display: none;
+  }
+  
+  .sidebar .compose-btn i {
+    margin-right: 0;
+  }
+  
+  .sidebar h6 {
+    display: none;
+  }
+  
+  .sidebar hr {
+    margin: 10px 0;
+  }
+  
+  .email-item-header .sender-name {
+    max-width: 100px;
+  }
+  
+  .email-preview {
+    display: none;
+  }
+  
+  /* Mobile compose window */
+  .compose-header {
+    padding: 8px 12px;
+  }
+  
+  .category-tabs .btn span {
+    display: none;
+  }
+  
+  .category-tabs .btn i {
+    margin-right: 0;
+  }
+}
