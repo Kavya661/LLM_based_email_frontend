@@ -11,18 +11,29 @@ const api = axios.create({
 
 // Add a response interceptor to handle token expiration
 api.interceptors.response.use(
-  (response) => {
-    return response;
-  },
+  (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      // Token expired or invalid, redirect to login
-      window.location.href = '/login';
+    const status = error.response?.status;
+    const url = error.config?.url;
+    const currentPath = window.location.pathname;
+
+    if (status === 401) {
+      // 1) Don't redirect if this 401 came from login/register itself
+      if (url?.includes('/users/login') || url?.includes('/users/register')) {
+        return Promise.reject(error);
+      }
+
+      // 2) Don't redirect if we are already on the login page
+      if (currentPath !== '/login') {
+        window.location.href = '/login';
+      }
+
+      // If already on /login, just let the error propagate
     }
+
     return Promise.reject(error);
   }
 );
-
 // Auth endpoints
 export const authAPI = {
   register: (userData) => api.post('/users/register', userData),
